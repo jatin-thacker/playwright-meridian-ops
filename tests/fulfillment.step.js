@@ -46,7 +46,7 @@ await test.step('Step 3: Add documents', async () => {
 }
 
 /**
- * Step 4: confirms the details are accurate and submits the fulfilment.
+ * Step 4: confirms the details are accurate and submits the fulfillment.
  * @param {import('@playwright/test').Page} page - the Playwright page from the test
  * @param {import('../pages/FulfillmentPage').FulfillmentDetails} details - the order data
  * @returns {Promise<void>}

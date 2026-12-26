@@ -15,7 +15,7 @@ import { expect } from "@playwright/test";
  * @property {string} estimatedDate - estimated date as YYYY-MM-DD
  */
 
-/** Page object for the fulfilment page and its four steps. */
+/** Page object for the fulfillment page and its four steps. */
 export class FulfillmentPage{
     /**
      * @param {import('@playwright/test').Page} page - the Playwright page from the test
@@ -76,7 +76,7 @@ export class FulfillmentPage{
     }
 
     /**
-     * Step 4: ticks the confirmation checkbox and submits the fulfilment.
+     * Step 4: ticks the confirmation checkbox and submits the fulfillment.
      * @param {FulfillmentDetails} details - the order data (not used yet)
      * @returns {Promise<void>}
      */
@@ -93,8 +93,6 @@ export class FulfillmentPage{
     async fetchOrderId(){
         await expect(this.locators.orderSuccessMessage).toBeVisible();
         let orderId = await this.locators.orderSuccessMessage.innerText();
-        //orderId = orderId.split(' ');
-        //orderId = orderId[1];
         return orderId;
     }
 }

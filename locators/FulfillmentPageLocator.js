@@ -1,5 +1,5 @@
 /**
- * Locators for the fulfilment page (all four steps and the success message).
+ * Locators for the fulfillment page (all four steps and the success message).
  * Holds locators only. Actions and assertions live in the test or a page object.
  */
 export class FulfillmentPageLocator{

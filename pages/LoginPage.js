@@ -24,7 +24,7 @@ export class LoginPage {
     async completeLogin(credentials){
         await this.locators.workEmail.fill(credentials.username);
         await this.locators.password.fill(credentials.password);
-        if (await this.locators.rememberMe.isChecked){
+        if (await this.locators.rememberMe.isChecked()){
             await this.locators.rememberMe.uncheck();
         };
         await this.locators.signInButton.click();

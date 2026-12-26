@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { FulfillmentPage } from '../pages/FulfillmentPage';
-import { enterCustomerDetails, enterDocuments, enterShipmentDetails, reviewAndSubmit} from './fulfilment.step'
+import { enterCustomerDetails, enterDocuments, enterShipmentDetails, reviewAndSubmit} from './fulfillment.step'
 import { loginToThePage } from './login.step';
-import { verifyOrderId } from './fulfilment.step';
+import { verifyOrderId } from './fulfillment.step';
 
 test.beforeEach(async ({ page }) => {
   await test.step('Log in', async () => {
@@ -13,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     await loginToThePage(page, credentials)
   });
 
-  await test.step('Open the fulfilment page', async () => {
+  await test.step('Open the fulfillment page', async () => {
     await page.goto(`/fulfilment.html?seed=${process.env.SEED}`);
     await expect(page.getByRole('heading', { name: 'Raise a fulfilment' })).toBeVisible();
   });
@@ -31,7 +30,6 @@ test('Fulfilling an order', async ({ page }) => {
     pickupDate: '2026-12-26',
     estimatedDate: '2026-12-29',
   };
-  const fulfillmentPage = new FulfillmentPage(page);
   await enterCustomerDetails(page, details);
   await enterShipmentDetails(page, details);
   await enterDocuments(page, details);

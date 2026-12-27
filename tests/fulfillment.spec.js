@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await step(page, 'Log in', async () => {
     const credentials = {
       username: `${process.env.USER_NAME}`,
-      password: 'Passw0rd!',
+      password: `${process.env.PASSWORD}`,
     }
     await step(page, "Login Attempt", async () => {
       await loginToThePage(page, credentials)

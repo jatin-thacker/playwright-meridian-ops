@@ -36,7 +36,7 @@ export default defineConfig({
   // ---------- SETTINGS FOR EVERY TEST ----------
   use: {
     baseURL: process.env.BASE_URL, // lets tests say page.goto('/login')
-    headless: false,                  // show the browser (default is true)
+    headless: process.env.HEADLESS !== 'FALSE',               // show the browser (default is true)
     viewport: { width: 1280, height: 720 },
     ignoreHTTPSErrors: true,          // self-signed certs in test envs
 

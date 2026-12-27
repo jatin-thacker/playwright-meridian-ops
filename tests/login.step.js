@@ -1,5 +1,7 @@
 import {test} from '@playwright/test'
 import { LoginPage } from '../pages/LoginPage'
+import { buildQueryParam } from "../utils/BuildQueryString"
+
 
 /**
  * Opens the login page and signs in.
@@ -8,9 +10,8 @@ import { LoginPage } from '../pages/LoginPage'
  * @returns {Promise<void>}
  */
 export async function loginToThePage(page, credentials){
-    await test.step('Login to the user', async () => {
+        let queryParam = buildQueryParam();
         const loginPage = new LoginPage(page);
-        await page.goto(`/login.html?seed=${process.env.SEED}`)
+        await page.goto(`/login.html${queryParam}`)
         await loginPage.completeLogin(credentials);
-    });
 }

@@ -9,10 +9,8 @@ import { FulfillmentPage } from '../pages/FulfillmentPage';
  */
 export async function enterCustomerDetails(page, details)
 {
-    await test.step('Step 1: Enter customer details', async () => {
     const fulfillmentPage = new FulfillmentPage(page);
     await fulfillmentPage.fillCustomerDetailsStepOne(details);
-});
 }
 
 /**
@@ -23,11 +21,9 @@ export async function enterCustomerDetails(page, details)
  */
 export async function enterShipmentDetails(page, details) 
 {
-await test.step('Step 2: Choose shipment', async () => {
     const fulfillmentPage = new FulfillmentPage(page);
     await fulfillmentPage.fillCustomerDetailsStepTwo(details);
     await expect(fulfillmentPage.locators.serviceLevel).toHaveValue('air');
-});
 }
 
 /**
@@ -38,11 +34,9 @@ await test.step('Step 2: Choose shipment', async () => {
  */
 export async function enterDocuments(page, details) 
 {
-await test.step('Step 3: Add documents', async () => {
     const fulfillmentPage = new FulfillmentPage(page);
     await fulfillmentPage.fillCustomerDetailsStepThree(details);
     await expect(fulfillmentPage.locators.submitButton).toBeDisabled();
-});
 }
 
 /**
@@ -52,11 +46,8 @@ await test.step('Step 3: Add documents', async () => {
  * @returns {Promise<void>}
  */
 export async function reviewAndSubmit(page, details)
-{
-await test.step('Step 4: Review and submit', async () => {
-    const fulfillmentPage = new FulfillmentPage(page);
+{    const fulfillmentPage = new FulfillmentPage(page);
     await fulfillmentPage.fillCustomerDetailsStepFour(details);
-});
 }
 
 /**
@@ -66,9 +57,7 @@ await test.step('Step 4: Review and submit', async () => {
  */
 export async function verifyOrderId(page)
 {
-    return await test.step('Step 4: Continuation: Fetching the order details', async () => {  
     const fulfillmentPage = new FulfillmentPage(page);
     const orderId = await fulfillmentPage.fetchOrderId();
     return orderId
-});
 }

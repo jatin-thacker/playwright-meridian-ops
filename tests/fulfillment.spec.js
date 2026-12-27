@@ -2,22 +2,31 @@ import { test, expect } from '@playwright/test';
 import { enterCustomerDetails, enterDocuments, enterShipmentDetails, reviewAndSubmit} from './fulfillment.step'
 import { loginToThePage } from './login.step';
 import { verifyOrderId } from './fulfillment.step';
+import { step } from '../utils/steps';
+import { filterOptionsOnOrder } from './order.step';
+import { checkOrderUpdate } from './order.step'
+import { buildQueryParam } from "../utils/BuildQueryString"; 
 
+/** Before each test: logs in and opens the fulfillment page. */
 test.beforeEach(async ({ page }) => {
-  await test.step('Log in', async () => {
+  await step(page, 'Log in', async () => {
     const credentials = {
-      username: 'clerk@meridian.test',
+      username: `${process.env.USER_NAME}`,
       password: 'Passw0rd!',
     }
-    await loginToThePage(page, credentials)
+    await step(page, "Login Attempt", async () => {
+      await loginToThePage(page, credentials)
+    });  
   });
 
-  await test.step('Open the fulfillment page', async () => {
-    await page.goto(`/fulfilment.html?seed=${process.env.SEED}`);
+  await step(page, 'Open the fulfillment page', async () => {
+    let queryParam = buildQueryParam();
+    await page.goto(`/fulfilment.html${queryParam}`);
     await expect(page.getByRole('heading', { name: 'Raise a fulfilment' })).toBeVisible();
   });
 });
 
+/** Creates an order, filters the orders page, then edits the order and checks its new values. */
 test('Fulfilling an order', async ({ page }) => {
   const details = {
     name: 'Jatin',
@@ -30,11 +39,41 @@ test('Fulfilling an order', async ({ page }) => {
     pickupDate: '2026-12-26',
     estimatedDate: '2026-12-29',
   };
-  await enterCustomerDetails(page, details);
-  await enterShipmentDetails(page, details);
-  await enterDocuments(page, details);
-  await reviewAndSubmit(page, details);
-  const orderId = await verifyOrderId(page);
+  const filterOptions ={
+    status: 'Pending',
+    //city: 'Jaipur',
+    //customer: 'Pillai',
+    rows: '25',
+  }
+  const orderNewValues = {
+    newOrderStatus: 'Cancelled' , 
+    newOrderQuantity: 5,
+  }
+  let orderId; 
+  await step(page, "Customer Details", async () => {
+    await enterCustomerDetails(page, details);
+  });  
+  await step(page, "Shipment Details", async () => {
+    await enterShipmentDetails(page, details);
+  });  
+  await step(page, "Enter Documents", async () => {
+    await enterDocuments(page, details);
+  });  
+  await step(page, "Review and Submit", async () => {
+    await reviewAndSubmit(page, details);
+  });
+  await step(page, "Verify Order", async () => {
+    orderId = await verifyOrderId(page);
+  });
+  
+  filterOptions.orderNumber = orderId;
+  await step(page, "Order Page Navigation and Filter", async () => {
+    await filterOptionsOnOrder(page, filterOptions)
+  })
+  await step(page, "Edit the order details and check the update", async () => {
+    await checkOrderUpdate(page, orderId, orderNewValues);
+  })
+
   console.log(orderId);
 
 });

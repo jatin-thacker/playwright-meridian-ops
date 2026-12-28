@@ -40,10 +40,10 @@ test('Fulfilling an order', async ({ page }) => {
     estimatedDate: '2026-12-29',
   };
   const filterOptions ={
-    status: 'Pending',
+    // status: 'Pending',
     //city: 'Jaipur',
     //customer: 'Pillai',
-    rows: '25',
+    rows: '5',
   }
   const orderNewValues = {
     newOrderStatus: 'Cancelled' , 

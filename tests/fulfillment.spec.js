@@ -15,9 +15,7 @@ test.beforeEach(async ({ page }) => {
       username: `${process.env.USER_NAME}`,
       password: `${process.env.PASSWORD}`,
     }
-    await step(page, "Login Attempt", async () => {
-      await loginToThePage(page, credentials)
-    });  
+    await loginToThePage(page, credentials)
   });
 
   await step(page, 'Open the fulfillment page', async () => {
@@ -46,7 +44,18 @@ test('Fulfilling an order', async ({ page }) => {
     //customer: 'Pillai',
     rows: '25',
   }
-  const orderNewValues = {
+  const orderNewValues = { 
+    //id: "ORD-4108",
+    customer: details.name,
+    //city: "Bengaluru",
+    status: "Cancelled",
+    //sku: "MRD-1003",
+    //item: "Halcyon Burr Grinder",
+    //qty: 2,
+    //totalInr: 23800,
+    placedAt: "2026-09-24"
+  }
+  const orderNewValuesToBeEdited = {
     newOrderStatus: 'Cancelled' , 
     newOrderQuantity: 5,
   }
@@ -72,7 +81,7 @@ test('Fulfilling an order', async ({ page }) => {
     await filterOptionsOnOrder(page, filterOptions)
   })
   await step(page, "Edit the order details and check the update", async () => {
-    await checkOrderUpdate(page, orderId, orderNewValues);
+    await checkOrderUpdate(page, orderId, orderNewValuesToBeEdited);
   })
   await apiStep(page, 'Verify the order from API', async() => {
     return await fetchOrderByAPI(page.request, orderId, orderNewValues)

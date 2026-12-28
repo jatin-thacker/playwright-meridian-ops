@@ -48,12 +48,12 @@ test('Fulfilling an order', async ({ page }) => {
     //id: "ORD-4108",
     customer: details.name,
     //city: "Bengaluru",
-    status: "Cancelled",
+    status: "cancelled",
     //sku: "MRD-1003",
     //item: "Halcyon Burr Grinder",
     //qty: 2,
     //totalInr: 23800,
-    placedAt: "2026-09-24"
+    // placedAt: "2026-09-24"
   }
   const orderNewValuesToBeEdited = {
     newOrderStatus: 'Cancelled' , 

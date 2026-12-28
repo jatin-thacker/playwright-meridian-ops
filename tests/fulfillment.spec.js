@@ -2,10 +2,11 @@ import { test, expect } from '@playwright/test';
 import { enterCustomerDetails, enterDocuments, enterShipmentDetails, reviewAndSubmit} from './fulfillment.step'
 import { loginToThePage } from './login.step';
 import { verifyOrderId } from './fulfillment.step';
-import { step } from '../utils/steps';
+import { apiStep, step } from '../utils/steps';
 import { filterOptionsOnOrder } from './order.step';
 import { checkOrderUpdate } from './order.step'
 import { buildQueryParam } from "../utils/BuildQueryString"; 
+import { fetchOrderByAPI } from './api.step';
 
 /** Before each test: logs in and opens the fulfillment page. */
 test.beforeEach(async ({ page }) => {
@@ -43,7 +44,7 @@ test('Fulfilling an order', async ({ page }) => {
     // status: 'Pending',
     //city: 'Jaipur',
     //customer: 'Pillai',
-    rows: '5',
+    rows: '25',
   }
   const orderNewValues = {
     newOrderStatus: 'Cancelled' , 
@@ -72,6 +73,9 @@ test('Fulfilling an order', async ({ page }) => {
   })
   await step(page, "Edit the order details and check the update", async () => {
     await checkOrderUpdate(page, orderId, orderNewValues);
+  })
+  await apiStep(page, 'Verify the order from API', async() => {
+    return await fetchOrderByAPI(page.request, orderId, orderNewValues)
   })
 
   console.log(orderId);

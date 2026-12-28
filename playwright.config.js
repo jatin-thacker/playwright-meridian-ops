@@ -51,7 +51,7 @@ export default defineConfig({
       show: {
         actions: {
           position: 'top-right', // 'top-left' | 'top' | 'top-right' | 'bottom-left' | 'bottom' | 'bottom-right'
-          duration: 600,         // Duration in ms (default: 500)
+          duration: 300,         // Duration in ms (default: 500)
           style: { title: 'font-size: 20px' },  // Font size in pixels
         },
       },
@@ -69,7 +69,7 @@ export default defineConfig({
     testIdAttribute: 'data-testid',    // what getByTestId looks for
 
     launchOptions: {
-      slowMo: 600,                       // ms pause between actions, handy for watching
+      slowMo: 300,                       // ms pause between actions, handy for watching
     },
   },
 

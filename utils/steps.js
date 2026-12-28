@@ -38,3 +38,31 @@ export async function step(page, name, body) {
         }
     })
 }
+
+
+export async function apiStep(page, name, body) {
+    return await test.step(name, async() => {
+        let request = null;
+        let response = null;
+        try{
+            const result = await body();
+            request = result.requestInfo;
+            response = result.responseInfo;
+            return result; 
+        }
+        finally {
+            if (process.env.CHAPTERS === 'ON') {
+                await page.screencast.showChapter(name, { duration: 1000 });
+            }
+            let overlay;
+            if (process.env.OVERLAYS === 'ON') {
+                overlay = await page.screencast.showOverlay(`<div style="position: fixed; top: 20px; left: 20px; background: rgba(255, 0, 0, 0.6); color: white; font-size: 28px; padding: 12px 24px; border-radius: 8px;">${request}</div>`);
+                await page.waitForTimeout(5_000);
+                await overlay.dispose();
+                overlay = await page.screencast.showOverlay(`<div style="position: fixed; top: 20px; left: 20px; background: rgba(255, 0, 0, 0.6); color: white; font-size: 28px; padding: 12px 24px; border-radius: 8px;">${response}</div>`);                
+                await page.waitForTimeout(5_000);
+                await overlay.dispose();
+            }
+        }
+    })
+}

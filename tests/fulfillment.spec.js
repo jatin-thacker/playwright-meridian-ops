@@ -78,6 +78,4 @@ test('Fulfilling an order', async ({ page }) => {
     return await fetchOrderByAPI(page.request, orderId, orderNewValues)
   })
 
-  console.log(orderId);
-
 });

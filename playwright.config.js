@@ -24,7 +24,7 @@ export default defineConfig({
 
   // ---------- REPORTS ----------
   reporter: [
-    ['list'],                                   // live output in the terminal
+    ['list', { printSteps: true }],                                   // live output in the terminal
     ['html', { open: 'never' }],                // playwright-report folder
     ['junit', { outputFile: 'results.xml' }],   // for Jenkins / Bitbucket
   ],

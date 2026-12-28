@@ -2,7 +2,16 @@ name: playwright-test
 on:
   push:
     branches: [main]
-    workflow_dispatch: 
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: Browser to run
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
+        default: chromium
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,7 +24,7 @@ jobs:
           node-version: lts/*
       - run: npm ci
       - run: npx playwright install --with-deps
-      - run: npx playwright test
+      - run: npx playwright test --project=${{ inputs.browser || 'chromium' }}
         env:
           PASSWORD: ${{ secrets.PASSWORD }}
       - uses: actions/upload-artifact@v4

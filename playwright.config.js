@@ -6,6 +6,10 @@ dotenv.config({ path: `.env`})
 // console.log(process.env.BASE_URL);
 
 
+/**
+ * Playwright settings for every run: test files, timeouts, reports, browser options and projects.
+ * @type {import('@playwright/test').PlaywrightTestConfig}
+ */
 export default defineConfig({
   // ---------- WHERE TESTS ARE ----------
   testDir: './tests',             // folder to look in

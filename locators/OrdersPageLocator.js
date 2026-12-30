@@ -4,6 +4,7 @@
  */
 export class OrdersPageLocators {
     /**
+     * Creates the locators for the orders page.
      * @param {import('@playwright/test').Page} page - the Playwright page from the test
      */
     constructor(page){

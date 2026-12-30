@@ -4,6 +4,7 @@
  */
 export class EditOrderLocator{
     /**
+     * Creates the locators for the "Edit order" dialog.
      * @param {import('@playwright/test').Page} page - the Playwright page from the test
      */
     constructor(page){

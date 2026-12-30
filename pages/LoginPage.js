@@ -9,6 +9,7 @@ import { LoginPageLocator } from "../locators/LoginPageLocator";
 /** Page object for the login page. */
 export class LoginPage {
     /**
+     * Stores the page and creates the login page's locators.
      * @param {import('@playwright/test').Page} page - the Playwright page from the test
      */
     constructor(page){

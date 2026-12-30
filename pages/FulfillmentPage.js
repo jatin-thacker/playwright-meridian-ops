@@ -18,6 +18,7 @@ import { expect } from "@playwright/test";
 /** Page object for the fulfillment page and its four steps. */
 export class FulfillmentPage{
     /**
+     * Stores the page and creates the fulfillment page's locators.
      * @param {import('@playwright/test').Page} page - the Playwright page from the test
      */
     constructor(page){

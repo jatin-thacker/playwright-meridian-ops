@@ -20,6 +20,7 @@ import { expect } from "@playwright/test";
 /** Page object for the orders page. */
 export class OrderPage {
     /**
+     * Stores the page and creates the orders page's locators.
      * @param {import('@playwright/test').Page} page - the Playwright page from the test
      */
     constructor(page){

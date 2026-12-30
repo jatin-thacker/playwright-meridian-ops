@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-/** Creates an order, filters the orders page, then edits the order and checks its new values. */
+/** Creates an order, filters the orders page, edits the order and checks its new values, then checks the order through the API. */
 test('Fulfilling an order', async ({ page }) => {
   const details = {
     name: 'Jatin',

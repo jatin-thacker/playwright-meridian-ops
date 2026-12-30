@@ -10,6 +10,7 @@ import { expect } from "@playwright/test";
 /** Page object for the "Edit order" dialog on the orders page. */
 export class EditOrderPage{
     /**
+     * Stores the page and creates the dialog's locators.
      * @param {import('@playwright/test').Page} page - the Playwright page from the test
      */
     constructor(page){
